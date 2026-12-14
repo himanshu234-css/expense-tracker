@@ -11,6 +11,11 @@ function App() {
       expense
     ]);
   };
+  const deleteExpense = (id) => {
+  setExpenses((prevExpenses) =>
+    prevExpenses.filter((expense) => expense.id !== id)
+  );
+};
 
   return (
     <div className="min-h-screen bg-gray-100 p-8">
@@ -52,6 +57,12 @@ function App() {
                 <p className="font-bold text-red-600">
                   ₹{expense.amount}
                 </p>
+                  <button
+                    onClick={() => deleteExpense(expense.id)}
+                    className="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600"
+                  >
+                    Delete
+                  </button>
               </div>
             ))
           )}
