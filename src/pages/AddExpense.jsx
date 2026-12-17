@@ -1,13 +1,16 @@
 
 import { useNavigate } from "react-router-dom";
 import ExpenseForm from "../components/ExpenseForm";
+import { useExpense } from "../context/ExpenseContext";
 
-const AddExpense = ({ onAddExpense }) => {
+const AddExpense = () => {
+
+  const { addExpense } = useExpense();
 
   const navigate = useNavigate();
 
   const handleAddExpense = (expense) => {
-    onAddExpense(expense);
+    addExpense(expense);
 
     navigate("/expenses");
   };

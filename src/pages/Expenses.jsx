@@ -1,6 +1,7 @@
 
-const Expenses = ({ expenses, onDeleteExpense }) => {
-
+import { useExpense } from "../context/ExpenseContext";
+const Expenses = () => {
+  const { expenses, deleteExpense } = useExpense();
   return (
     <div className="bg-white p-6 rounded-xl shadow-md">
 
@@ -18,6 +19,7 @@ const Expenses = ({ expenses, onDeleteExpense }) => {
             key={expense.id}
             className="flex flex-wrap justify-between items-center gap-3 border-b py-4"
           >
+
             <div>
               <h3 className="font-semibold">
                 {expense.title}
@@ -35,13 +37,14 @@ const Expenses = ({ expenses, onDeleteExpense }) => {
               </p>
 
               <button
-                onClick={() => onDeleteExpense(expense.id)}
+                onClick={() => deleteExpense(expense.id)}
                 className="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600"
               >
                 Delete
               </button>
 
             </div>
+
           </div>
         ))
       )}
@@ -49,5 +52,4 @@ const Expenses = ({ expenses, onDeleteExpense }) => {
     </div>
   );
 };
-
 export default Expenses;
