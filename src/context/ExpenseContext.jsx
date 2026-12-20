@@ -1,7 +1,19 @@
-import { createContext, useContext, useState } from "react";
+
+import { createContext, useContext, useState, useEffect } from "react";
 const ExpenseContext = createContext();
+
 export const ExpenseProvider = ({ children }) => {
-  const [expenses, setExpenses] = useState([]);
+
+  const [expenses, setExpenses] = useState(() => {
+    const savedExpenses = localStorage.getItem("expenses");
+
+    return savedExpenses ? JSON.parse(savedExpenses) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+  }, [expenses]);
+
   const addExpense = (expense) => {
     setExpenses((prevExpenses) => [
       ...prevExpenses,
@@ -27,6 +39,7 @@ export const ExpenseProvider = ({ children }) => {
     </ExpenseContext.Provider>
   );
 };
+
 export const useExpense = () => {
   return useContext(ExpenseContext);
 };
