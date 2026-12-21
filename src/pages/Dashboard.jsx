@@ -1,12 +1,10 @@
 
 import { useExpense } from "../context/ExpenseContext";
-
+import ExpensePieChart from "../components/ExpensePieChart";
 const Dashboard = () => {
 
   const { expenses } = useExpense();
-
   const totalExpenses = expenses.length;
-
   const totalAmount = expenses.reduce(
     (total, expense) => total + expense.amount,
     0
@@ -16,6 +14,8 @@ const Dashboard = () => {
 
   return (
     <div className="space-y-6">
+
+      <ExpensePieChart />
 
       <div>
         <h2 className="text-2xl font-bold text-gray-800">
@@ -77,6 +77,7 @@ const Dashboard = () => {
         )}
 
       </div>
+     <ExpensePieChart />
 
     </div>
   );
