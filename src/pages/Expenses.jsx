@@ -1,7 +1,17 @@
 
+import { useState } from "react";
 import { useExpense } from "../context/ExpenseContext";
+
 const Expenses = () => {
   const { expenses, deleteExpense } = useExpense();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredExpenses = expenses.filter((expense) =>
+    expense.title
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="bg-white p-6 rounded-xl shadow-md">
 
@@ -9,12 +19,22 @@ const Expenses = () => {
         Expense History
       </h2>
 
-      {expenses.length === 0 ? (
+      <input
+        type="text"
+        placeholder="Search expenses by title..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        className="w-full p-3 border rounded-lg mb-6"
+      />
+
+      {filteredExpenses.length === 0 ? (
         <p className="text-gray-500">
-          No expenses added yet.
+          {expenses.length === 0
+            ? "No expenses added yet."
+            : "No matching expenses found."}
         </p>
       ) : (
-        expenses.map((expense) => (
+        filteredExpenses.map((expense) => (
           <div
             key={expense.id}
             className="flex flex-wrap justify-between items-center gap-3 border-b py-4"
@@ -52,4 +72,5 @@ const Expenses = () => {
     </div>
   );
 };
+
 export default Expenses;
